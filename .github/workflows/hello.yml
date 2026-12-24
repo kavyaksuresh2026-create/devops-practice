@@ -1,0 +1,18 @@
+name: My First Robot
+
+on: push
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from Kavya's robot"
+
+      - name: Show the Linux user and folder
+        run: |
+          whoami
+          pwd
+
+      - name: Show the date
+        run: date
