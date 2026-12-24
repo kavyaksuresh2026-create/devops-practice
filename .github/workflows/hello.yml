@@ -6,13 +6,11 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - name: Say hello
-        run: echo "Hello from Kavya's robot"
+      - name: Files before checkout
+        run: ls -a
 
-      - name: Show the Linux user and folder
-        run: |
-          whoami
-          pwd
+      - name: Get my code
+        uses: actions/checkout@v7
 
-      - name: Show the date
-        run: cat missing-file.txt
+      - name: Files after checkout
+        run: ls -a
