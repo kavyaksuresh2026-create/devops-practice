@@ -15,4 +15,4 @@ jobs:
           pwd
 
       - name: Show the date
-        run: date
+        run: cat missing-file.txt
