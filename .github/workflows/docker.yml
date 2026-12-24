@@ -1,0 +1,19 @@
+name: Docker CI
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get my code
+        uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t my-site .
+
+      - name: Start the container
+        run: docker run -d --name web -p 8080:80 my-site
+
+      - name: Test the website
+        run: curl --fail --retry 5 --retry-all-errors http://localhost:8080
